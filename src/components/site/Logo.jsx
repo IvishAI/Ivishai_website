@@ -7,15 +7,14 @@
  * follows whatever text colour its container sets - #121214 on the light site,
  * and still legible if it is ever placed on a dark ground again.
  */
-const Logo = ({ className = "" }) => (
-  <div className={`flex items-center gap-[7px] ${className}`}>
-    <svg
+const IvishMark = ({ className = "" }) => (
+<svg
       width="36"
       height="38"
       viewBox="0 0 36 38"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-[33px] h-[35px]"
+      className={className || "w-[33px] h-[35px]"}
     >
       <g clipPath="url(#clip0_logo)">
         <path
@@ -79,13 +78,18 @@ const Logo = ({ className = "" }) => (
         </clipPath>
       </defs>
     </svg>
-    <svg
+);
+
+/* The wordmark on its own. Used large and faded at the foot of the link-in-bio
+   pages, the way the marketing site closes its own. */
+export const IvishWordmark = ({ className = "" }) => (
+<svg
       width="81"
       height="22"
       viewBox="0 0 81 22"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-[78px]"
+      className={className || "w-[78px]"}
     >
       <path
         d="M40.5628 20.6457V0.949463H42.5864V12.0927L41.9928 12.5514C41.9928 11.2203 42.1816 10.0601 42.5594 9.0708C42.9551 8.08149 43.5397 7.31702 44.3132 6.7774C45.1046 6.21979 46.0939 5.94098 47.2811 5.94098H47.389C49.1158 5.94098 50.4199 6.50758 51.3013 7.64079C52.2007 8.774 52.6503 10.3479 52.6503 12.3625V20.6457H50.6537V11.9308C50.6537 10.6537 50.303 9.64639 49.6015 8.90891C48.9 8.17142 47.9556 7.80268 46.7684 7.80268C45.4913 7.80268 44.475 8.21639 43.7196 9.04382C42.9641 9.85325 42.5864 10.9235 42.5864 12.2546V20.6457H40.5628Z"
@@ -120,6 +124,12 @@ const Logo = ({ className = "" }) => (
         fill="currentColor"
       />
     </svg>
+);
+
+const Logo = ({ className = "" }) => (
+  <div className={`flex items-center gap-[7px] ${className}`}>
+    <IvishMark />
+    <IvishWordmark />
   </div>
 );
 

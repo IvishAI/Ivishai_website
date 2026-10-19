@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Logo from "../components/site/Logo";
+import Logo, { IvishWordmark } from "../components/site/Logo";
 import useSEO from "../lib/useSEO";
 import { BRAND } from "../data/site";
 import {
@@ -114,8 +114,14 @@ const LinksPage = ({ links, socials, name, title, description }) => {
           </div>
         )}
 
-        <footer className="mt-7 text-center">
-          <p className="text-[0.7rem] text-ink-faint">{BRAND.legal}</p>
+        {/* Closes the way the marketing site's own link page closes: the
+            wordmark large and faded, then the line that says who made all of
+            this. Not a second set of links - the page is finished here. */}
+        <footer className="mt-7 flex flex-col items-center gap-3">
+          <IvishWordmark className="w-[132px] h-auto block opacity-45" />
+          <p className="text-[0.7rem] text-ink-faint text-center">
+            A product ecosystem created by {BRAND.legal}
+          </p>
         </footer>
       </main>
     </div>
