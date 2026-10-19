@@ -6,6 +6,7 @@ import LoadingPage from "./pages/loadingpage";
 
 import PrivacyPolicy from "./pages/Footer/PrivacyPolicy";
 import Blog from "./pages/header/blog/Blog";
+import { CompanyLinks, CeoLinks } from "./pages/Links";
 import AiTransformingIndustries from "./pages/header/blog/ai-transforming-industries";
 import AiHealthcare from "./pages/header/blog/ai-healthcare";
 import AiWearables from "./pages/header/blog/ai-wearables";
@@ -89,6 +90,11 @@ function App() {
 
           {/* VerbX intro - globe animation, then hands off to verbxeco.com */}
           <Route path="/explore-verbx" element={<ExploreVerbX />} />
+
+          {/* Link in bio. Standalone, outside the usual chrome: one tap
+              from a social bio lands here and nav is only a way to leave. */}
+          <Route path="/links" element={<CompanyLinks />} />
+          <Route path="/sahith" element={<CeoLinks />} />
 
           <Route path="/privacypolicy" element={<PrivacyPolicy />} />
 
