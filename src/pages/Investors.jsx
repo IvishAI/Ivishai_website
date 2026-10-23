@@ -88,6 +88,8 @@ const Investors = () => (
       <div className="space-y-5 iv-wide">
         <SplitField
           tone="aqua"
+          glyph="&#2949;"
+          lang="ta"
           tag={verbx.tag}
           title={verbx.name}
           action={<TextLink href={verbx.href}>{verbx.cta}</TextLink>}
@@ -96,6 +98,7 @@ const Investors = () => (
         </SplitField>
         <SplitField
           tone="ember"
+          glyph="&#8377;"
           tag={sera.tag}
           title={sera.name}
           action={<TextLink to={sera.href}>{sera.cta}</TextLink>}

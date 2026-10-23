@@ -196,6 +196,7 @@ const SeraHome = () => {
           <div className="iv-wide">
             <SplitField
               tone="ink"
+              glyph="&#8377;"
               tag={`Version ${SERA_POS.version} · ${SERA_POS.size}`}
               title="SERA POS"
               action={<Action href={SERA_POS.download}>Download for Windows</Action>}
