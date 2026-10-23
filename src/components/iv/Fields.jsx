@@ -137,6 +137,48 @@ export const StatPanel = ({ tone = "plum", title, note, stats }) => (
   </Reveal>
 );
 
+/* -------------------------------------------------- 120b SplitStatPanel */
+/* One panel was carrying four figures from two different products, so nobody
+   could tell which number belonged to which: "600K+ products" is Sera's and
+   "76 languages" is VerbX's, and side by side on one row they read as one
+   company statistic. This splits the same panel down the middle - one column
+   per product, named - and leaves the genuinely company-level figures on a
+   footer line underneath, where they belong. */
+export const SplitStatPanel = ({ tone = "plum", title, note, groups, footer }) => (
+  <Reveal
+    className="rounded-3xl p-9 md:p-12"
+    style={{ background: grad(FIELDS[tone] || FIELDS.plum, 135) }}
+  >
+    {title && <p className="h3 text-paper mb-2">{title}</p>}
+    {note && <p className="text-paper/90 text-sm max-w-[60ch] mb-9">{note}</p>}
+    <div className="grid grid-cols-1 md:grid-cols-2">
+      {groups.map((g, i) => (
+        <div
+          key={g.name}
+          className={
+            i === 0
+              ? "md:pr-10 pb-8 md:pb-0 border-b md:border-b-0 md:border-r border-paper/20"
+              : "md:pl-10 pt-8 md:pt-0"
+          }
+        >
+          <p className="tag text-paper/80 mb-6">{g.name}</p>
+          <dl className="grid grid-cols-3 gap-5">
+            {g.stats.map(([v, k]) => (
+              <div key={k}>
+                <dt className="text-paper text-2xl md:text-3xl font-medium leading-none">{v}</dt>
+                <dd className="text-paper/85 text-[0.65rem] uppercase tracking-[0.08em] mt-2.5 leading-snug">{k}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+    {footer && (
+      <p className="tag text-paper/70 mt-9 pt-7 border-t border-paper/20">{footer}</p>
+    )}
+  </Reveal>
+);
+
 /* ----------------------------------------------------------- 121 Wash */
 /* A soft gradient behind a hero. The ground stays the ground - this sits on
    top of it and fades out, rather than becoming a second background. */
@@ -190,9 +232,36 @@ export const OrbRow = ({ items, size = 64 }) => (
 /* ------------------------------------------------------ 124 SplitField */
 /* Half colour, half ground. For a statement that needs an image's worth of
    weight without an image. */
-export const SplitField = ({ tone = "aqua", tag, title, children, action }) => (
+/* The colour half was literally empty - a saturated rectangle with nothing in
+   it, which at desktop width is a third of the screen saying nothing. It now
+   carries the product's object: one glyph, paper on colour, at display size.
+   That is the brand object (the world's scripts) doing the work an image would
+   otherwise do, and it stays inside the colour quarantine - the colour is the
+   product mark's own. Without a glyph it falls back to the old plain field. */
+export const SplitField = ({ tone = "aqua", tag, title, children, action, glyph, lang }) => (
   <div className="iv-reveal grid grid-cols-1 md:grid-cols-2 rounded-3xl overflow-hidden">
-    <div className="min-h-[18rem]" style={{ background: grad(FIELDS[tone] || FIELDS.aqua) }} />
+    <div
+      className="relative min-h-[13rem] md:min-h-[18rem] flex items-center justify-center overflow-hidden"
+      style={{ background: grad(FIELDS[tone] || FIELDS.aqua) }}
+    >
+      {glyph && (
+        <>
+          <span
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{ background: "radial-gradient(circle at 30% 24%, #ffffff33 0%, transparent 62%)" }}
+          />
+          <span
+            lang={lang}
+            aria-hidden="true"
+            className="relative text-paper leading-none select-none"
+            style={{ fontSize: "clamp(4.5rem, 11vw, 8rem)", opacity: 0.94 }}
+          >
+            {glyph}
+          </span>
+        </>
+      )}
+    </div>
     <div className="flex flex-col justify-center p-9 md:p-12" style={{ background: grad(TINTS[tone] || TINTS.aqua) }}>
       {tag && <p className="tag mb-3">{tag}</p>}
       <h3 className="h3 text-ink mb-3">{title}</h3>

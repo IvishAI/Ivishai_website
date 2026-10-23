@@ -56,7 +56,7 @@ export {
    never meant no colour. These are surfaces, and they are where the presence
    comes from. */
 export {
-  TINTS, FIELDS, Tile, Bento, ColourField, FieldStack, StatPanel, Wash, Orb, OrbRow,
+  TINTS, FIELDS, Tile, Bento, ColourField, FieldStack, StatPanel, SplitStatPanel, Wash, Orb, OrbRow,
   SplitField, QuoteField, Capsule, CapsuleRow, TonePanel, Ribbon, Palette,
 } from "./Fields";
 

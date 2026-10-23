@@ -4,8 +4,10 @@ import Footer from "../components/Footer";
 import {
   Band, Head, Display, Lede, Actions, Action, Ghost, TextLink,
   Columns, Ledger, Questions, Marker, Tag,
-  Tile, Bento, ColourField, StatPanel, Wash, OrbRow, SplitField, Ribbon,
+  Tile, Bento, ColourField, SplitStatPanel, Wash, OrbRow, SplitField, Ribbon,
 } from "../components/iv";
+import { NUMBERS } from "../data/site";
+import { SERA_STATS } from "../data/sera";
 
 /* The company home page.
  *
@@ -144,16 +146,25 @@ const Home = () => (
       <Ledger items={LAYERS} />
 
       <div className="mt-14">
-        <StatPanel
+        <SplitStatPanel
           tone="plum"
           title="Two products, live."
           note="Figures from the company record, not projections. Each one is checkable on the page it belongs to."
-          stats={[
-            ["600K+", "Products pre-loaded"],
-            ["27", "Industry types"],
-            ["8", "Patents filed"],
-            ["2025", "Incorporated"],
+          groups={[
+            {
+              name: "VerbX · Communication",
+              stats: [
+                [String(NUMBERS.languages), "Languages"],
+                [String(NUMBERS.indianLanguages), "Indian languages"],
+                [String(NUMBERS.countries), "Countries"],
+              ],
+            },
+            {
+              name: "Sera · Retail",
+              stats: SERA_STATS.slice(0, 3).map((x) => [x.value, x.label]),
+            },
           ]}
+          footer={`Ivish AI Quantum Pvt Ltd · incorporated 2025 · ${NUMBERS.patentsTotal} patents filed`}
         />
       </div>
     </Band>
@@ -186,6 +197,8 @@ const Home = () => (
       <div className="space-y-5">
         <SplitField
           tone="aqua"
+          glyph="&#2949;"
+          lang="ta"
           tag="Communication infrastructure"
           title="VerbX"
           action={<TextLink href="/products">Explore VerbX</TextLink>}
@@ -196,6 +209,7 @@ const Home = () => (
         </SplitField>
         <SplitField
           tone="ember"
+          glyph="&#8377;"
           tag="Retail infrastructure"
           title="Sera"
           action={<TextLink to="/sera">Explore Sera</TextLink>}
