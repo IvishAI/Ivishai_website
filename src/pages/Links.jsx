@@ -93,7 +93,7 @@ const LinksPage = ({ links, socials, name, title, description }) => {
           aria-label={name ? `${name} links` : `${BRAND.name} links`}
         >
           {links.map((item, i) => (
-            <Row key={item.label} item={item} n={i + 1} />
+            <Row key={item.href} item={item} n={i + 1} />
           ))}
           <div className="border-t border-rule" />
         </nav>
