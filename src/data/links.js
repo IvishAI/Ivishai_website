@@ -32,6 +32,8 @@ const TRAVEL_PLAY =
   "https://play.google.com/store/apps/details?id=com.verbx.travelapp";
 const PERSONAL_PLAY =
   "https://play.google.com/store/apps/details?id=com.ivish.verbx";
+const TRAVEL_WEB = "https://travel.verbxeco.com";
+const PERSONAL_WEB = "https://personal.verbxeco.com";
 
 const EMBER = "#E26426";
 const EMBER_DEEP = "#AD4613";
@@ -79,9 +81,23 @@ export const COMPANY_LINKS = [
     external: true,
   },
   {
+    label: "VerbX Travel",
+    sub: "Web app",
+    href: TRAVEL_WEB,
+    accent: INK_FAINT,
+    external: true,
+  },
+  {
     label: "VerbX Personal",
     sub: "Google Play",
     href: PERSONAL_PLAY,
+    accent: EMBER,
+    external: true,
+  },
+  {
+    label: "VerbX Personal",
+    sub: "Web app",
+    href: PERSONAL_WEB,
     accent: EMBER,
     external: true,
   },
